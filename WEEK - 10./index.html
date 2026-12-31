@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DSA Tutor</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 15px;
+        }
+
+        input, select, button {
+            padding: 12px;
+            margin: 10px;
+            width: 80%;
+        }
+
+        button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef2ff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>DSA Tutor</h1>
+
+    <h3>BERT vs DistilGPT-2 vs FLAN-T5</h3>
+
+    <input
+        type="text"
+        id="question"
+        placeholder="Ask your DSA question"
+    >
+
+    <br>
+
+    <select id="model">
+        <option value="BERT">BERT</option>
+        <option value="DistilGPT2">DistilGPT-2</option>
+        <option value="FLAN-T5">FLAN-T5</option>
+    </select>
+
+    <br>
+
+    <button onclick="askQuestion()">Ask Question</button>
+
+    <div id="output">Your answer will appear here.</div>
+
+</div>
+
+<script>
+
+async function askQuestion() {
+
+    const question =
+        document.getElementById("question").value;
+
+    const model =
+        document.getElementById("model").value;
+
+    const output =
+        document.getElementById("output");
+
+    if (!question.trim()) {
+        output.innerText = "Please enter a question.";
+        return;
+    }
+
+    output.innerText = "Generating answer...";
+
+    try {
+
+        const response = await fetch("/ask", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                question: question,
+                model: model
+            })
+        });
+
+        const data = await response.json();
+
+        output.innerText =
+            data.answer || data.error;
+
+    } catch (error) {
+
+        output.innerText = "Error connecting to server.";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
