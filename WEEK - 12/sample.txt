@@ -1,0 +1,16 @@
+@"
+Artificial Intelligence
+
+Artificial Intelligence is a branch of computer science.
+It enables machines to perform tasks that normally require human intelligence.
+
+Machine Learning
+
+Machine Learning is a subset of Artificial Intelligence.
+It allows computers to learn from data and improve their performance.
+
+Generative AI
+
+Generative AI creates new content such as text, images and code.
+It uses advanced machine learning models to generate meaningful outputs.
+"@ | Set-Content -Path "documents/sample.txt" -Encoding UTF8
